@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunlo — Map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="Map.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="app">
+    <aside>
+      <div class="logo"><i></i>Sunlo</div>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div id="sm"></div>
+      <button class="pill so" id="signout" style="justify-content:center">Sign out</button>
+    </aside>
+    <main>
+      <div class="top">
+        <button class="ib mb" id="menu" aria-label="Open menu">☰</button>
+        <span class="sp"></span>
+        <button class="pill" id="th">Change theme</button>
+      </div>
+      <h1>Tap a place, hear its music</h1>
+      <div class="tools">
+        <button class="pill tab" data-view="india">India</button>
+        <button class="pill tab" data-view="world">Global</button>
+        <select class="pill" id="pick" aria-label="Choose a place"></select>
+        <span class="sp"></span>
+        <button class="pill" id="left" aria-label="Rotate left" hidden>⟲</button>
+        <button class="pill" id="right" aria-label="Rotate right" hidden>⟳</button>
+        <button class="pill" id="out" aria-label="Zoom out">−</button>
+        <button class="pill" id="in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="stage"><svg id="map" role="group" aria-label="Music map"></svg></div>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <nav class="bn" id="bn" aria-label="Mobile"></nav>
+  <div class="mini">
+    <div class="np"><div><b id="song">Nothing playing</b><small id="place">Tap the map to start</small></div></div>
+    <div class="ctl"><button class="pill" id="pp" disabled>Play</button></div>
+    <div class="vol"><input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
+  </div>
+  <script src="Map-data.js"></script>
+  <script src="Map.js"></script>
+</body>
+</html>

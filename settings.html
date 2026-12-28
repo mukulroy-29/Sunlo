@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunlo — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Existing Sunlo Sidebar -->
+    <aside id="side">
+      <div class="logo"><i></i>Sunlo</div>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div id="sm"></div>
+      <button class="pill so" data-act="logout-prompt" style="justify-content:center">Sign out</button>
+    </aside>
+
+    <!-- Main Settings Workspace -->
+    <main id="m">
+      <header class="top">
+        <button class="ib mb" data-act="menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <h1>Settings</h1>
+          <p class="mu">Personalize your Sunlo experience.</p>
+        </div>
+        <span class="sp"></span>
+        <button class="pill" id="ad" data-act="mode" aria-label="Change adaptive mode"></button>
+        <button class="ib" id="th" data-act="theme-toggle" aria-label="Toggle theme"></button>
+        <button class="av" id="av" data-tab-jump="account" aria-label="Account & Profile"></button>
+      </header>
+
+      <!-- Live Notification Banner -->
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="settings-wrap">
+        <!-- Profile Summary Banner (Always visible at top of Settings) -->
+        <section class="hero-profile" aria-label="User Overview">
+          <div class="hp-left">
+            <div class="av-lg" id="hero-avatar"></div>
+            <div class="hp-meta">
+              <div class="hp-name-row">
+                <h2 id="hero-name">Sunlo User</h2>
+                <span class="badge-gold" id="hero-username">@sunlouser</span>
+              </div>
+              <p class="mu" id="hero-email">you@example.com</p>
+              <small class="hp-since">Member since <span id="hero-since">November 2026</span></small>
+            </div>
+          </div>
+          <div class="hp-actions">
+            <label class="pill btn-soft" for="photo-input">
+              Change Photo
+              <input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            <button type="button" class="pill btn-remove" id="btn-remove-photo" data-act="remove-photo" hidden>
+              Remove
+            </button>
+          </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <div class="tabs" role="tablist" aria-label="Settings Categories">
+          <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="account">Account &amp; Profile</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="appearance">Appearance</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="downloads">Downloads <span class="tab-count" id="tab-dl-count">0</span></button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="security">Security &amp; Password</button>
+        </div>
+
+        <!-- TAB 1: Account & Profile -->
+        <section class="panel" id="panel-account" role="tabpanel">
+          <div class="panel-head">
+            <div>
+              <h3>Profile Information</h3>
+              <p class="mu">Update your name, username, and email shown across Sunlo.</p>
+            </div>
+            <button type="button" class="cta sv" id="btn-edit-toggle" data-act="edit-start">Edit Profile</button>
+          </div>
+
+          <!-- Read-Only View -->
+          <div id="profile-readonly" class="detail-list">
+            <div class="detail-row">
+              <span class="dl-key">Full Name</span>
+              <span class="dl-val" id="ro-name">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="dl-key">Username</span>
+              <span class="dl-val" id="ro-username">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="dl-key">Email Address</span>
+              <span class="dl-val" id="ro-email">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="dl-key">Member Since</span>
+              <span class="dl-val" id="ro-since">—</span>
+            </div>
+          </div>
+
+          <!-- Edit Form -->
+          <form id="profile-form" class="clean-form" hidden novalidate>
+            <div class="two-col">
+              <label class="fld">
+                <span>Full Name</span>
+                <input class="in" id="inp-name" type="text" required maxlength="50" autocomplete="name">
+              </label>
+              <label class="fld">
+                <span>Username</span>
+                <input class="in" id="inp-username" type="text" required maxlength="30" autocomplete="username">
+              </label>
+            </div>
+            <label class="fld">
+              <span>Email Address</span>
+              <input class="in" id="inp-email" type="email" required autocomplete="email">
+            </label>
+            <div class="btn-row">
+              <button type="button" class="pill" data-act="edit-cancel">Cancel</button>
+              <button type="submit" class="cta sv">Save Changes</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 2: Appearance & Theme -->
+        <section class="panel" id="panel-appearance" role="tabpanel" hidden>
+          <div class="panel-head">
+            <div>
+              <h3>Appearance &amp; Theme</h3>
+              <p class="mu">Select your preferred color theme. Changes apply across all Sunlo pages.</p>
+            </div>
+            <span class="badge-gold" id="accent-readout">Accent: #FFB703</span>
+          </div>
+
+          <div class="theme-cards" role="radiogroup" aria-label="Theme Selection">
+            <button type="button" class="t-card" data-theme-pick="dark" role="radio" aria-checked="true">
+              <div class="swatch swatch-dark">
+                <div class="sw-nav"><i></i><span></span></div>
+                <div class="sw-body"><b></b><small></small></div>
+              </div>
+              <div class="t-card-foot">
+                <div>
+                  <strong>Dark Mode</strong>
+                  <small class="mu" style="display:block">#0B0B0F · Warm Gold #FFB703</small>
+                </div>
+                <span class="dot-radio"></span>
+              </div>
+            </button>
+
+            <button type="button" class="t-card" data-theme-pick="light" role="radio" aria-checked="false">
+              <div class="swatch swatch-light">
+                <div class="sw-nav"><i></i><span></span></div>
+                <div class="sw-body"><b></b><small></small></div>
+              </div>
+              <div class="t-card-foot">
+                <div>
+                  <strong>Light Mode</strong>
+                  <small class="mu" style="display:block">#F6F4F1 · Deep Amber #E59B00</small>
+                </div>
+                <span class="dot-radio"></span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 3: Downloads -->
+        <section class="panel" id="panel-downloads" role="tabpanel" hidden>
+          <div class="panel-head">
+            <div>
+              <h3>Downloaded Songs</h3>
+              <p class="mu" id="dl-subtitle">0 songs saved offline</p>
+            </div>
+            <button type="button" class="pill btn-remove" id="btn-clear-dl" data-act="clear-dl-prompt" hidden>
+              Clear All Downloads
+            </button>
+          </div>
+
+          <div id="dl-container"></div>
+        </section>
+
+        <!-- TAB 4: Security & Password -->
+        <section class="panel" id="panel-security" role="tabpanel" hidden>
+          <div class="panel-head">
+            <div>
+              <h3>Security &amp; Password</h3>
+              <p class="mu">Change your account password. Passwords are never stored locally.</p>
+            </div>
+          </div>
+
+          <form id="pw-form" class="clean-form" novalidate>
+            <div class="fld">
+              <label for="pw-cur">Current Password</label>
+              <div class="pw-field">
+                <input class="in" id="pw-cur" type="password" autocomplete="current-password" required>
+                <button type="button" class="eye-btn" data-toggle-pw="pw-cur">Show</button>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="fld">
+                <label for="pw-new">New Password</label>
+                <div class="pw-field">
+                  <input class="in" id="pw-new" type="password" autocomplete="new-password" required>
+                  <button type="button" class="eye-btn" data-toggle-pw="pw-new">Show</button>
+                </div>
+              </div>
+              <div class="fld">
+                <label for="pw-conf">Confirm New Password</label>
+                <div class="pw-field">
+                  <input class="in" id="pw-conf" type="password" autocomplete="new-password" required>
+                  <button type="button" class="eye-btn" data-toggle-pw="pw-conf">Show</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="meter-wrap" aria-live="polite">
+              <div class="meter-bar"><i id="pw-meter"></i></div>
+              <small id="pw-meter-label" class="mu">Use 8+ characters with a mix of letters, numbers &amp; symbols</small>
+            </div>
+
+            <p id="pw-status" class="status-line" role="alert"></p>
+
+            <div class="btn-row">
+              <button type="submit" class="cta sv" id="btn-pw-save">Save Changes</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Dedicated Logout Footer Bar -->
+        <section class="logout-bar" aria-label="Session Logout">
+          <div>
+            <strong>Sign out of Sunlo</strong>
+            <p class="mu">End your current authenticated session on this browser.</p>
+          </div>
+          <button type="button" class="btn-danger" data-act="logout-prompt">Logout</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Drawer & Bottom Nav -->
+  <div class="scrim" data-act="scrim"></div>
+  <nav class="bn" id="bn" aria-label="Mobile"></nav>
+
+  <!-- Fixed Bottom Music Player -->
+  <div class="mini" id="mini"></div>
+  <div class="full" id="full" aria-hidden="true"></div>
+
+  <!-- Confirmation Dialog -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+    <div class="mc">
+      <h3 id="m-title">Confirm Action</h3>
+      <p id="m-text" class="mu"></p>
+      <div class="mb">
+        <button type="button" class="pill" data-act="modal-cancel">Cancel</button>
+        <button type="button" class="btn-danger" id="m-ok">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
